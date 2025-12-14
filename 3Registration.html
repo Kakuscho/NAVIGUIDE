@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style> 
+    form {
+    max-width: 300px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 8px;
+}
+.message {
+    text-align: center;
+    margin: 10px;
+    color: red;
+}
+button {
+    padding: 10px;
+    width: 100%;
+    background: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+body, form {
+justify-content: center;
+align-items: center;
+flex-direction: column;}
+nav {
+    text-align: center;
+    margin-top: 10px;
+}
+nav a {
+    color: #007bff;
+    text-decoration: none;
+    position:center;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+        
+
+
+</style>
+<body>
+       
+
+    <!-- Registration Form -->
+    <form id="registerForm">
+        <h2>Register here</h2>
+        <input type="text" id="regUsername" placeholder="Username" required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <input type="text" id="regName" placeholder="Full Name" required>
+        <input type="number" id="regAge" placeholder="Age" min="1" max="100" required>
+        <select id="regGender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <select id="regGrade" required>
+            <option value="">Select Grade Level</option>
+            
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+        </select>
+         <select id="regGrade" required>
+            <option value="">Visitor or Students</option>
+            
+            <option value="visitor">Visitor</option>
+            <option value="Students">Students</option>
+        </select>
+         <button type="submit">Register</button>
+        <div id="regMessage" class="message"></div>
+    </form>
+
+
+    <script>
+        // Function to get users from localStorage
+function getUsers() {
+    return JSON.parse(localStorage.getItem('users')) || [];
+}
+
+// Function to save users to localStorage
+function saveUsers(users) {
+    localStorage.setItem('users', JSON.stringify(users));
+}
+
+// Registration Handler
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const username = document.getElementById('regUsername').value.trim();
+    const password = document.getElementById('regPassword').value.trim();
+    const name = document.getElementById('regName').value.trim();
+    const age = parseInt(document.getElementById('regAge').value);
+    const gender = document.getElementById('regGender').value;
+    const gradeLevel = document.getElementById('regGrade').value;
+    const message = document.getElementById('regMessage');
+
+    if (!username || !password || !name || isNaN(age) || !gender || !gradeLevel) {
+        message.textContent = 'Please fill in all fields correctly.';
+        return;
+    }
+
+    const users = getUsers();
+    if (users.find(user => user.username === username)) {
+        message.textContent = 'Username already exists.';
+        return;
+    }
+
+    users.push({ username, password, name, age, gender, gradeLevel });
+    saveUsers(users);
+    message.textContent = 'Registration successful! Please log in below.';
+    message.style.color = 'green';
+     window.location.href = '4signupForm.html'; // Change 'nextPage.html' to your actual page
+    
+    // Hide registration form and scroll to login
+    document.getElementById('registerForm').style.display = 'none';
+    document.getElementById('loginForm').scrollIntoView({ behavior: 'smooth' });
+    
+    // Clear form
+    document.getElementById('regUsername').value = '';
+    document.getElementById('regPassword').value = '';
+    document.getElementById('regName').value = '';
+    document.getElementById('regAge').value = '';
+    document.getElementById('regGender').value = '';
+    document.getElementById('regGrade').value = '';
+    
+
+});
+
+
+    </script>
+</body>
+</html>
